@@ -23,7 +23,7 @@ save(HLA_seq, file = "/Users/admin/PhD/TCR_analysis/TCR/MixTCRoss/data/HLA_seq.r
 
 ref <- AAString(HLA_seq$TCR_determ[HLA_seq$Allele == "A0201"])
 HLA_seq$similarity <- sapply(HLA_seq$TCR_determ, function(seq) {
-  aln <- pairwiseAlignment(ref, AAString(seq), substitutionMatrix = BLOSUM62,
+  aln <- pwalign::pairwiseAlignment(ref, AAString(seq), substitutionMatrix = BLOSUM62,
                            gapOpening = 0, gapExtension = 0, scoreOnly = TRUE)
   return(aln)
 })

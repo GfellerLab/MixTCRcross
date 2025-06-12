@@ -15,19 +15,19 @@ TCR_profile_distance(
 )
 }
 \arguments{
-\item{p1:}{TEMPOtrain model for the first model (i.e., log(P/Q))}
+\item{p1}{TEMPOtrain model for the first model (i.e., log(P/Q))}
 
-\item{p2:}{TEMPOtrain model for the second model}
+\item{p2}{TEMPOtrain model for the second model}
 
-\item{m1:}{MixTCRviz::build_stat model for the first model (P)}
+\item{m1}{MixTCRviz::build_stat model for the first model (P)}
 
-\item{m2:}{MixTCRviz::build_stat model for the second model}
+\item{m2}{MixTCRviz::build_stat model for the second model}
 
-\item{weight:}{Decide whether to use a weighted Euclidean distance}
+\item{weight}{Decide whether to use a weighted Euclidean distance}
 
-\item{features:}{List of features to be considered}
+\item{features}{List of features to be considered}
 
-\item{chain:}{chains to be considered}
+\item{chain}{chains to be considered}
 }
 \description{
 This function calculates the distance between two TCR repertoires

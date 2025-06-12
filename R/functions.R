@@ -101,13 +101,13 @@ CrossReactivity_epitope <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
 #'
 #' This function calculates the distance between two TCR repertoires
 #'
-#' @param p1: TEMPOtrain model for the first model (i.e., log(P/Q))
-#' @param p2: TEMPOtrain model for the second model
-#' @param m1: MixTCRviz::build_stat model for the first model (P)
-#' @param m2: MixTCRviz::build_stat model for the second model
-#' @param weight: Decide whether to use a weighted Euclidean distance
-#' @param features: List of features to be considered
-#' @param chain: chains to be considered
+#' @param p1 TEMPOtrain model for the first model (i.e., log(P/Q))
+#' @param p2 TEMPOtrain model for the second model
+#' @param m1 MixTCRviz::build_stat model for the first model (P)
+#' @param m2 MixTCRviz::build_stat model for the second model
+#' @param weight Decide whether to use a weighted Euclidean distance
+#' @param features List of features to be considered
+#' @param chain chains to be considered
 #' @export
 
 TCR_profile_distance <- function(p1, p2, m1, m2, weight=T, features="V+J+L_VJ", chain="AB"){
@@ -215,7 +215,7 @@ split_gene_values <- function(v) {
 #'    * 2, if SeqTR method is used ONLY in TCR_rep2
 #' @export
 
-TCR_CrossReactivity <- function(TCR_rep1, TCR_rep2, species, SeqTR = 0){
+CrossReactivity_TCRrep <- function(TCR_rep1, TCR_rep2, species, SeqTR = 0){
   p1 <- TEMPOtrain::TEMPOtrain(TCR_rep1, keep.incomplete.chain = F, write.predictor = F, species = species)
   m1 <- MixTCRviz::build_stat(TCR_rep1, species = species)
   p2 <- TEMPOtrain::TEMPOtrain(TCR_rep2, keep.incomplete.chain = F, write.predictor = F, species = species)
