@@ -13,8 +13,7 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2.9000
 Imports: 
 	MixTCRviz,
-	jsonlite,
-	arrow
+	TEMPOtrain
 Depends: 
     R (>= 4.0.2)
 LazyData: true

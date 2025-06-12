@@ -206,8 +206,8 @@ split_gene_values <- function(v) {
 #'
 #' This function predicts the cross-reactivity between two epitopes when the TCR repertoires are provided
 #'
-#' @param TCR_rep1: a data.frame of TCR repertoire for the first epitope. Columns should ideally include 'TRAV','TRAJ','cdr3_TRA','TRBV','TRBJ','cdr3_TRB'
-#' @param TCR_rep2: a data.frame of TCR repertoire for the second epitope
+#' @param TCR_rep1  a data.frame of TCR repertoire for the first epitope. Columns should ideally include 'TRAV','TRAJ','cdr3_TRA','TRBV','TRBJ','cdr3_TRB'
+#' @param TCR_rep2  a data.frame of TCR repertoire for the second epitope
 #' @param species the species of the TCRs, default = "HomoSapiens" or it can be "MusMusculus"
 #' @param SeqTR The sequencing method, default = 0
 #'    * 0, if SeqTR is not used in any of the TCR repertoires or BOTH TCR repertoires.

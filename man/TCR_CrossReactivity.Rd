@@ -7,6 +7,10 @@
 TCR_CrossReactivity(TCR_rep1, TCR_rep2, species, SeqTR = 0)
 }
 \arguments{
+\item{TCR_rep1}{a data.frame of TCR repertoire for the first epitope. Columns should ideally include 'TRAV','TRAJ','cdr3_TRA','TRBV','TRBJ','cdr3_TRB'}
+
+\item{TCR_rep2}{a data.frame of TCR repertoire for the second epitope}
+
 \item{species}{the species of the TCRs, default = "HomoSapiens" or it can be "MusMusculus"}
 
 \item{SeqTR}{The sequencing method, default = 0
@@ -15,10 +19,6 @@ TCR_CrossReactivity(TCR_rep1, TCR_rep2, species, SeqTR = 0)
 \item 1, if SeqTR method is used ONLY in TCR_rep1
 \item 2, if SeqTR method is used ONLY in TCR_rep2
 }}
-
-\item{TCR_rep1:}{a data.frame of TCR repertoire for the first epitope. Columns should ideally include 'TRAV','TRAJ','cdr3_TRA','TRBV','TRBJ','cdr3_TRB'}
-
-\item{TCR_rep2:}{a data.frame of TCR repertoire for the second epitope}
 }
 \description{
 This function predicts the cross-reactivity between two epitopes when the TCR repertoires are provided
