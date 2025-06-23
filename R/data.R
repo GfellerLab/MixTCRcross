@@ -10,7 +10,7 @@
 #' }
 #' @source \url{https://scvelo.readthedocs.io/Pancreas.html}
 
-"HLA_seq"
+"MHC_seq"
 
 
 #' Cancer cell lines dataset
@@ -26,4 +26,4 @@
 #' }
 #' @source \url{https://doi.org/10.1038/s41592-019-0425-8}
 
-"special_HLA"
+"special_MHC"

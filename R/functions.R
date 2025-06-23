@@ -70,12 +70,12 @@ check_ppt <- function(p){
 
 
 check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
-  utils::data(HLA_seq)
-  utils::data(special_HLA)
+  utils::data(MHC_seq)
+  utils::data(special_MHC)
   
   MHC2 <- standardize_MHC_classI(MHC2)
   
-  if (!MHC2 %in% HLA_seq$Allele){
+  if (!MHC2 %in% MHC_seq$Allele){
     stop(paste0("Please make sure you have the correct name for this allele: ", MHC2))
     }
   check_p2 <- check_ppt(p2)
@@ -85,7 +85,7 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
   if (check_p2[1]){
     stop(paste0("Length problem with p2, only 8, 9, and 10 mers are allowed now!"))
   }else{
-    if (HLA_seq[MHC1, "TCR_determ"] != HLA_seq[MHC2, "TCR_determ"]){
+    if (MHC_seq[MHC1, "TCR_determ"] != MHC_seq[MHC2, "TCR_determ"]){
       return("0, MHCs are distinct")
     }else if (affinity2 > 2){
       return("0, p2 has poor affinity to MHC2")
@@ -98,8 +98,8 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
       str_p1 <- strsplit(p1, "")[[1]]
       str_p2 <- strsplit(p2, "")[[1]]
       diff_pos <- which(str_p1 != str_p2)
-      if (any(c(MHC1, MHC2) %in% names(special_HLA))){
-        if (any(diff_pos %in% special_HLA[[MHC2]])){
+      if (any(c(MHC1, MHC2) %in% names(special_MHC))){
+        if (any(diff_pos %in% special_MHC[[MHC2]])){
           return("0")
         }
       }else {
@@ -168,8 +168,8 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
 
 
 MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, path_to_python_env = NULL){
-  utils::data(HLA_seq)
-  utils::data(special_HLA)
+  utils::data(MHC_seq)
+  utils::data(special_MHC)
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)
@@ -180,8 +180,8 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
   if (length(check_p1) > 1){
     stop(paste0("Invalid amino acid detected: ", check_p1[2:length(check_p1)]))
   }
-  if (any(!MHC1 %in% HLA_seq$Allele)){
-    stop(paste0("Please make sure you have the correct name for this allele: ", MHC1[!MHC1 %in% HLA_seq$Allele]))
+  if (any(!MHC1 %in% MHC_seq$Allele)){
+    stop(paste0("Please make sure you have the correct name for this allele: ", MHC1[!MHC1 %in% MHC_seq$Allele]))
   }
   if(missing(affinity1)){
     if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
