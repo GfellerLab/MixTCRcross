@@ -108,9 +108,9 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
         }
       }
       if (any(diff_pos %in% c(6, 7))){
-        return(c(1+(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)), "two peptides are quite likely to cross-reactive"))
+        return(c(1-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "two peptides are quite likely to cross-reactive"))
       }else{
-        return(c(2+(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)), "two peptides are very likely to cross-reactive"))
+        return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "two peptides are very likely to cross-reactive"))
       }
     }
   }
