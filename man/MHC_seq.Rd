@@ -3,21 +3,14 @@
 \docType{data}
 \name{MHC_seq}
 \alias{MHC_seq}
-\title{Pancreatic cell dataset}
+\title{MHC Amino Acid Sequences}
 \format{
-A list with spliced count matrix (emat), un-spliced count matrix (nmat) and metadata data frame (meta):
-\describe{
-\item{emat}{spliced (exonic) count matrix}
-\item{nmat}{un-spliced (intronic) count matrix}
-}
-}
-\source{
-\url{https://scvelo.readthedocs.io/Pancreas.html}
+A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 }
 \usage{
 MHC_seq
 }
 \description{
-Spliced and un-spliced scRNA-seq counts of 3696 pancreatic cells from  \href{https://dev.biologists.org/content/146/12/dev173849.abstract}{Bastidas-Ponce et al. (2018)}.
+The sequences of MHCs that has a close contact with TCRs. Including position 43, 62:76, 146:163.
 }
 \keyword{datasets}

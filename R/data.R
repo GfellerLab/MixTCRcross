@@ -1,29 +1,18 @@
-#' Pancreatic cell dataset
+#' MHC Amino Acid Sequences
 #'
-#' Spliced and un-spliced scRNA-seq counts of 3696 pancreatic cells from  \href{https://dev.biologists.org/content/146/12/dev173849.abstract}{Bastidas-Ponce et al. (2018)}.
+#' The sequences of MHCs that has a close contact with TCRs. Including position 43, 62:76, 146:163.
 #'
 #'
-#' @format A list with spliced count matrix (emat), un-spliced count matrix (nmat) and metadata data frame (meta):
-#' \describe{
-#'   \item{emat}{spliced (exonic) count matrix}
-#'   \item{nmat}{un-spliced (intronic) count matrix}
-#' }
-#' @source \url{https://scvelo.readthedocs.io/Pancreas.html}
+#' @format A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
+
 
 "MHC_seq"
 
 
-#' Cancer cell lines dataset
+#' Special MHC list
 #'
-#' ScRNA-seq data of 5 cancer cell lines from [Tian et al., 2019](https://doi.org/10.1038/s41592-019-0425-8).
+#' The list of MHCs that have a different binding core.
 #'
-#' Data available at authors' [GitHub](https://github.com/LuyiTian/sc_mixology/blob/master/data/) under file name *sincell_with_class_5cl.Rdata*.
-#'
-#' @format A list with gene expression (i.e., log-normalized counts) (GE), and metadata data (meta):
-#' \describe{
-#'   \item{GE}{gene expression (log-normalized counts) matrix}
-#'   \item{meta}{cells metadata (cell line annotation)}
-#' }
-#' @source \url{https://doi.org/10.1038/s41592-019-0425-8}
+#' @format A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 
 "special_MHC"

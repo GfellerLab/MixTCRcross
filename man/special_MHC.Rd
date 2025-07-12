@@ -3,24 +3,14 @@
 \docType{data}
 \name{special_MHC}
 \alias{special_MHC}
-\title{Cancer cell lines dataset}
+\title{Special MHC list}
 \format{
-A list with gene expression (i.e., log-normalized counts) (GE), and metadata data (meta):
-\describe{
-\item{GE}{gene expression (log-normalized counts) matrix}
-\item{meta}{cells metadata (cell line annotation)}
-}
-}
-\source{
-\url{https://doi.org/10.1038/s41592-019-0425-8}
+A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 }
 \usage{
 special_MHC
 }
 \description{
-ScRNA-seq data of 5 cancer cell lines from \href{https://doi.org/10.1038/s41592-019-0425-8}{Tian et al., 2019}.
-}
-\details{
-Data available at authors' \href{https://github.com/LuyiTian/sc_mixology/blob/master/data/}{GitHub} under file name \emph{sincell_with_class_5cl.Rdata}.
+The list of MHCs that have a different binding core.
 }
 \keyword{datasets}

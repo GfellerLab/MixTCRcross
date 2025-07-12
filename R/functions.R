@@ -70,8 +70,8 @@ check_ppt <- function(p){
 
 
 check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
-  utils::data(MHC_seq)
-  utils::data(special_MHC)
+  # utils::data(MHC_seq)
+  # utils::data(special_MHC)
   
   MHC2 <- standardize_MHC_classI(MHC2)
   
@@ -86,11 +86,11 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
     stop(paste0("Length problem with p2, only 8, 9, and 10 mers are allowed now!"))
   }else{
     if (MHC_seq[MHC1, "TCR_determ"] != MHC_seq[MHC2, "TCR_determ"]){
-      return("0, MHCs are distinct")
+      return(c(0, "MHCs are distinct"))
     }else if (affinity2 > 2){
-      return("0, p2 has poor affinity to MHC2")
+      return(c(0, "p2 has poor affinity to MHC2"))
     }else if (p1 == p2){
-      return("2")
+      return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 0.5), "p2 is the same as p2!")
     }else {
       if (affinity1 > 2){
         warning(paste0(p1, " is a weak binder of ", MHC1))
@@ -100,17 +100,17 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
       diff_pos <- which(str_p1 != str_p2)
       if (any(c(MHC1, MHC2) %in% names(special_MHC))){
         if (any(diff_pos %in% special_MHC[[MHC2]])){
-          return("0")
+          return(c(0, "p1 and p2 are unlikely to cross-reactive"))
         }
       }else {
         if (any(diff_pos %in% c(3, 4, 5))){
-          return("0")
+          return(c(0, "p1 and p2 are unlikely to cross-reactive"))
         }
       }
       if (any(diff_pos %in% c(6, 7))){
-        return("1")
+        return(c(1+(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)), "two peptides are quite likely to cross-reactive"))
       }else{
-        return("2")
+        return(c(2+(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)), "two peptides are very likely to cross-reactive"))
       }
     }
   }
@@ -223,18 +223,16 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     }
   }
 
-    if (length(p2) == 1 & length(MHC2) == 1){
-      check_one(p1, MHC1, affinity1, p2, MHC2, affinity2)
-    }else{
-      results <- c()
-      len_p2 <- length(p2)
-      for (i in 1:len_p2){
-        results <- c(results, check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i])))
-      }
-      bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, cross_reactivity = results)
-      return(bindings_output)
-    
-  }
+    results <- c()
+    notes <- c()
+    len_p2 <- length(p2)
+    for (i in 1:len_p2){
+      results <- c(results, check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))[1])
+      notes <- c(notes, check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))[2])
+    }
+    bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = results, note = notes)
+    return(bindings_output)
+
   
 }
 
