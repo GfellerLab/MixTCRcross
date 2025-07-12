@@ -226,10 +226,11 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     results <- c()
     notes <- c()
     len_p2 <- length(p2)
-    for (i in 1:len_p2){
-      results <- c(results, check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))[1])
-      notes <- c(notes, check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))[2])
-    }
+    results_notes <- pbapply::pbsapply(1:len_p2, function(i) {
+      check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))
+    })
+    results <- results_notes[1, ]
+    notes <- results_notes[2, ]
     bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = results, note = notes)
     return(bindings_output)
 
