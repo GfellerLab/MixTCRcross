@@ -90,7 +90,7 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
     }else if (affinity2 > 2){
       return(c(0, "p2 has poor affinity to MHC2"))
     }else if (p1 == p2){
-      return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 0.5), "p2 is the same as p2!")
+      return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "p2 is the same as p2!"))
     }else {
       if (affinity1 > 2){
         warning(paste0(p1, " is a weak binder of ", MHC1))
