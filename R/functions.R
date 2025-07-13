@@ -95,6 +95,10 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
       if (affinity1 > 2){
         warning(paste0(p1, " is a weak binder of ", MHC1))
       }
+      if (nchar(p1) == 10 & nchar(p2) == 10){
+        p1 <- substr(p1, 2, 10)
+        p2 <- substr(p2, 2, 10)
+      }
       str_p1 <- strsplit(p1, "")[[1]]
       str_p2 <- strsplit(p2, "")[[1]]
       diff_pos <- which(str_p1 != str_p2)
