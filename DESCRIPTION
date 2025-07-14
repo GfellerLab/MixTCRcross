@@ -5,7 +5,7 @@ Authors@R: c(
     person("David", "Gfeller", , "david.gfeller@unil.ch", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-3952-0930")),
     person("Yan", "Liu", , "yan.liu.1@unil.ch", role = c("ctb")))
-Description: What the package does (one paragraph).
+Description: Predict the cross-reactivity between two epitopes.
 License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
     license
 Encoding: UTF-8
