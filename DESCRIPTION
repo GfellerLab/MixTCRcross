@@ -14,7 +14,7 @@ RoxygenNote: 7.3.2.9000
 Imports: 
 	reticulate, 
 	utils, 
-	pbapply
+	pbmcapply
 Depends: 
     R (>= 4.0.2)
 LazyData: true

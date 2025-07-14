@@ -12,7 +12,8 @@ MixTCRcross(
   MHC2,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
-  path_to_python_env = NULL
+  path_to_python_env = NULL,
+  parallelize_parameter = 1
 )
 }
 \arguments{
@@ -35,6 +36,8 @@ MixTCRcross(
 \item{path_to_MixMHCpred}{path to MixMHCpred}
 
 \item{path_to_python_env}{the path to the environment that all the dependencies are installed}
+
+\item{parallelize_parameter}{To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.}
 }
 \description{
 This function predict the possibility of two peptides cross-reactive with each other.

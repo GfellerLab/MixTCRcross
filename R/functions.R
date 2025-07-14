@@ -166,12 +166,13 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
 #' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime
 #' @param path_to_MixMHCpred path to MixMHCpred
 #' @param path_to_python_env the path to the environment that all the dependencies are installed 
+#' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.
 #' @export
 
 
 
 
-MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, path_to_python_env = NULL){
+MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, path_to_python_env = NULL, parallelize_parameter = 1){
   utils::data(MHC_seq)
   utils::data(special_MHC)
   p1 <- trimws(as.character(p1))
@@ -191,12 +192,12 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
       stop("You have to provide the affinity for p1 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
-      message("Calculating the binding affinity of p1 with the provided MHC1")
+      message("Calculating the binding affinity of p1 with the provided MHC1...")
       p1_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p1, MHC1) 
       p1 <- p1_affinity$peptide
       MHC1 <- p1_affinity$MHC
       affinity1 <- p1_affinity$affinity
-      message("Finish calculating affinity p1")
+      message("Finish calculating affinity p1.")
     }
   }else{
     if (length(affinity1) != 1 | length(p1) != 1 | length(MHC1) != 1){
@@ -207,13 +208,13 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
       stop("You have to provide the affinity for p2 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
-      message("Calculating the binding affinity of p2 with the provided MHC2")
+      message("Calculating the binding affinity of p2 with the provided MHC2...")
       
       p2_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p2, MHC2) 
       p2 <- p2_affinity$peptide
       MHC2 <- p2_affinity$MHC
       affinity2 <- p2_affinity$affinity
-      message("Finish calculating affinity p2")
+      message("Finish calculating affinity p2.")
     }
   }else{
     if (length(affinity2) != length(p2)){
@@ -230,9 +231,10 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     results <- c()
     notes <- c()
     len_p2 <- length(p2)
-    results_notes <- pbapply::pbsapply(1:len_p2, function(i) {
+    message("Calculating the cross-reactivity score for all p2...")
+    results_notes <- pbmcapply::pbmclapply(1:len_p2, function(i) {
       check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))
-    })
+    }, mc.cores = parallelize_parameter)
     results <- results_notes[1, ]
     notes <- results_notes[2, ]
     bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = results, note = notes)
