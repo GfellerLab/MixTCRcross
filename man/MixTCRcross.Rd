@@ -25,13 +25,13 @@ MixTCRcross(
 \item If affinity1 is not provided and the paths to MixMHCpred and python_env are provide, the best allele will be used as the final input.
 }}
 
-\item{affinity1}{the binding affinity (\%rank) of p1 and MHC1 predicted by MixMHCpred or Prime}
+\item{affinity1}{the binding affinity (\%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors}
 
 \item{p2}{a vector for peptide 2, or serval peptides to compare with p1}
 
 \item{MHC2}{a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters}
 
-\item{affinity2}{the binding affinity (\%rank) of p2 and MHC2 predicted by MixMHCpred or Prime}
+\item{affinity2}{the binding affinity (\%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors}
 
 \item{path_to_MixMHCpred}{path to MixMHCpred}
 

@@ -51,8 +51,7 @@ check_ppt <- function(p){
   p <- trimws(as.character(p))
   residues <- strsplit(p, "")[[1]]
   invalid_AA <- residues[!residues %in% AA]
-  invalid_len <- !length(residues) %in% c(8, 9, 10)
-  return(c(invalid_len, invalid_AA))
+  return(c(length(residues), invalid_AA))
 }
 
 #' Predict the cross-reactivity between two peptides
@@ -82,26 +81,22 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
   if(length(check_p2) > 1){
     stop(paste0("Invalid amino acid detected: ", check_p2[2:length(check_p2)]))
   }
-  if (check_p2[1]){
+  if (!(check_p2[1] %in% c(8, 9, 10))){
     stop(paste0("Length problem with p2, only 8, 9, and 10 mers are allowed now!"))
   }else{
-    if (MHC_seq[MHC1, "TCR_determ"] != MHC_seq[MHC2, "TCR_determ"]){
+    if (sum(strsplit(MHC_seq[MHC1, "TCR_determ"], "")[[1]] != strsplit(MHC_seq[MHC2, "TCR_determ"], "")[[1]]) > 1){
       return(c(0, "MHCs are distinct"))
     }else if (affinity2 > 2){
       return(c(0, "p2 has poor affinity to MHC2"))
     }else if (p1 == p2){
-      return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "p2 is the same as p2!"))
+      return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "p2 is the same as p2!"))
     }else {
       if (affinity1 > 2){
         warning(paste0(p1, " is a weak binder of ", MHC1))
       }
-      if (nchar(p1) == 10 & nchar(p2) == 10){
-        p1 <- substr(p1, 2, 10)
-        p2 <- substr(p2, 2, 10)
-      }
       str_p1 <- strsplit(p1, "")[[1]]
       str_p2 <- strsplit(p2, "")[[1]]
-      diff_pos <- which(str_p1 != str_p2)
+      diff_pos <- which(suppressWarnings(str_p1 != str_p2))
       if (any(c(MHC1, MHC2) %in% names(special_MHC))){
         if (any(diff_pos %in% special_MHC[[MHC2]])){
           return(c(0, "p1 and p2 are unlikely to cross-reactive"))
@@ -112,9 +107,9 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
         }
       }
       if (any(diff_pos %in% c(6, 7))){
-        return(c(1-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "two peptides are quite likely to cross-reactive"))
+        return(c(1-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "two peptides are quite likely to cross-reactive"))
       }else{
-        return(c(2-(log10(affinity2)-log10(0.001))/(log10(100)-log10(0.001)) + 1, "two peptides are very likely to cross-reactive"))
+        return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "two peptides are very likely to cross-reactive"))
       }
     }
   }
@@ -162,8 +157,8 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
 #'  * If the affinity1 is given, only 1 MHC allowed. In case user need to find the best HLA that bind to p1.
 #'  * If affinity1 is not provided and the paths to MixMHCpred and python_env are provide, the best allele will be used as the final input.
 #' @param MHC2 a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters
-#' @param affinity1 the binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or Prime
-#' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime
+#' @param affinity1 the binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors
+#' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors
 #' @param path_to_MixMHCpred path to MixMHCpred
 #' @param path_to_python_env the path to the environment that all the dependencies are installed 
 #' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.
@@ -179,8 +174,8 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)
   
-  if (check_p1[1]){
-    stop(paste0("Length problem with p1, only 8, 9, and 10 mers are allowed now!"))
+  if (check_p1[1] != 9){
+    stop(paste0("Length problem with p1, only 9 mers are allowed now!"))
   }
   if (length(check_p1) > 1){
     stop(paste0("Invalid amino acid detected: ", check_p1[2:length(check_p1)]))
@@ -235,6 +230,7 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     results_notes <- pbmcapply::pbmclapply(1:len_p2, function(i) {
       check_one(p1, MHC1, affinity1, p2[i], MHC2[i], as.numeric(affinity2[i]))
     }, mc.cores = parallelize_parameter)
+    print(results_notes)
     results <- sapply(results_notes, `[[`, 1)
     notes <- sapply(results_notes, `[[`, 2)
     bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = results, note = notes)

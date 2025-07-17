@@ -17,13 +17,11 @@ save(special_MHC, file = "/Users/admin/PhD/TCR_github/MixTCRcross/data/special_M
 MHC_seq <- read.table("/Users/admin/PhD/MHC/MHC1/data_classI_MHC_I_sequences.txt", sep = "\t", header = T)
 MHC_seq$Sequence <- as.character(MHC_seq$Sequence)
 rownames(MHC_seq) <- MHC_seq$Allele
-# Extract 50–86 and 140–176, then concatenate
-MHC_seq$TCR_determ <- mapply(function(seq) {
-  part1 <- substr(seq, 43, 43)
-  part1 <- substr(seq, 62, 76)
-  part2 <- substr(seq, 146, 163)
-  paste0(part1, part2)
-}, MHC_seq$Sequence)
+positions <- c(65,68,69,72,73,75,76,146,149,150,151,154,155,158)
+
+MHC_seq$TCR_determ  <- sapply(MHC_seq$Sequence, function(sequence) {
+  paste(sapply(positions, function(pos) substr(sequence, pos, pos)), collapse = "")
+})
 save(MHC_seq, file = "/Users/admin/PhD/TCR_github/MixTCRcross/data/MHC_seq.rda")
 # 
 # ref <- AAString(MHC_seq$TCR_determ[MHC_seq$Allele == "A0201"])
