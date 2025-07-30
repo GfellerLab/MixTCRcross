@@ -17,7 +17,7 @@ save(special_MHC, file = "/Users/admin/PhD/TCR_github/MixTCRcross/data/special_M
 MHC_seq <- read.table("/Users/admin/PhD/MHC/MHC1/data_classI_MHC_I_sequences.txt", sep = "\t", header = T)
 MHC_seq$Sequence <- as.character(MHC_seq$Sequence)
 rownames(MHC_seq) <- MHC_seq$Allele
-positions <- c(65,68,69,72,73,75,76,146,149,150,151,154,155,158)
+positions <- c(64,67,68,71,72,74,75,145,148,149,150,153,154,157)
 
 MHC_seq$TCR_determ  <- sapply(MHC_seq$Sequence, function(sequence) {
   paste(sapply(positions, function(pos) substr(sequence, pos, pos)), collapse = "")
