@@ -4,16 +4,16 @@
 \alias{get_affinity}
 \title{Calculate the binding affinity between peptide(s) and MHC(s)}
 \usage{
-get_affinity(path_to_MixMHCpred, p, MHC)
+get_affinity(path_to_MixMHCpred, path_to_python_env, p, MHC)
 }
 \arguments{
 \item{path_to_MixMHCpred}{path to the folder that contains the executable file for MixMHCpred}
 
+\item{path_to_python_env}{the path to the environment that all the dependencies are installed}
+
 \item{p}{a vector containing one or more peptides}
 
 \item{MHC}{a vector containing one or more MHC, the output will only consider the BEST binding (the allele that has the best \%rank for a given peptide)}
-
-\item{path_to_python_env}{the path to the environment that all the dependencies are installed}
 }
 \description{
 This function calls MixMHCpred (https://github.com/GfellerLab/MixMHCpred) to calculate the binding affinity(ies) between peptide(s) and one MHC allele(s)
