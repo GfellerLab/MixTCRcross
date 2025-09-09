@@ -139,8 +139,8 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
 #' @export
 
 get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
-  reticulate::use_virtualenv(path_to_python_env)
-  reticulate::py_config()
+  # reticulate::use_virtualenv(path_to_python_env)
+  # reticulate::py_config()
   tmp.dir <- tempdir()
   utils::write.table(p, paste0(tmp.dir,"/input.txt"), append = FALSE, sep = " ", dec = ".",
               row.names = F, col.names = F,quote = F)
@@ -194,11 +194,11 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     stop(paste0("Please make sure you have the correct name for this allele: ", MHC1[!MHC1 %in% MHC_seq$Allele]))
   }
   if(missing(affinity1)){
-    if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
+    if (missing(path_to_MixMHCpred)){#|missing(path_to_python_env)
       stop("You have to provide the affinity for p1 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p1 with the provided MHC1...")
-      p1_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p1, MHC1) 
+      p1_affinity <- get_affinity(path_to_MixMHCpred, p1, MHC1) # path_to_python_env,
       p1 <- p1_affinity$peptide
       MHC1 <- p1_affinity$MHC
       affinity1 <- p1_affinity$affinity
@@ -210,12 +210,12 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     }
   }
   if(missing(affinity2)){
-    if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
+    if (missing(path_to_MixMHCpred)){#|missing(path_to_python_env)
       stop("You have to provide the affinity for p2 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p2 with the provided MHC2...")
       
-      p2_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p2, MHC2) 
+      p2_affinity <- get_affinity(path_to_MixMHCpred, p2, MHC2) #, path_to_python_env
       p2 <- p2_affinity$peptide
       MHC2 <- p2_affinity$MHC
       affinity2 <- p2_affinity$affinity
