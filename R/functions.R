@@ -96,12 +96,12 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
   }else{
     if (sum(strsplit(MHC_seq[MHC1, "TCR_determ"], "")[[1]] != strsplit(MHC_seq[MHC2, "TCR_determ"], "")[[1]]) > 1){
       return(c(0, "MHCs are distinct"))
-    }else if (affinity2 > 2){
+    }else if (affinity2 > 5){
       return(c(0, "p2 has poor affinity to MHC2"))
     }else if (p1 == p2){
       return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "p2 is the same as p1!"))
     }else {
-      if (affinity1 > 2){
+      if (affinity1 > 5){
         warning(paste0(p1, " is a weak binder of ", MHC1))
       }
       str_p1 <- strsplit(p1, "")[[1]]
