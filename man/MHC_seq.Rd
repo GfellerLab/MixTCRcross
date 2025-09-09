@@ -8,9 +8,9 @@
 A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 }
 \usage{
-MHC_seq
+data(MHC_seq)
 }
 \description{
-The sequences of MHCs that has a close contact with TCRs. Including position 43, 62:76, 146:163.
+The sequences of MHCs that has a close contact with TCRs. Including position 64,67,68,71,72,74,75,145,148,149,150,153,154,157. (The exact number could differ depends on the MHC sequences used.)
 }
 \keyword{datasets}

@@ -54,6 +54,16 @@ check_ppt <- function(p){
   return(c(length(residues), invalid_AA))
 }
 
+
+#' Global variables for NSE
+#'
+#' These objects are declared to silence R CMD check notes.
+#'
+#' @name globals
+#' @keywords internal
+#' 
+utils::globalVariables(c("MHC_seq", "special_MHC"))
+
 #' Predict the cross-reactivity between two peptides
 #'
 #' This function predict the possibility of two peptides cross-reactive with each other
@@ -69,9 +79,9 @@ check_ppt <- function(p){
 
 
 check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
-  # utils::data(MHC_seq)
-  # utils::data(special_MHC)
-  
+  # utils::data("special_MHC", package = "MixTCRcross", envir = environment())
+  # utils::data("MHC_seq", package = "MixTCRcross", envir = environment())
+
   MHC2 <- standardize_MHC_classI(MHC2)
   
   if (!MHC2 %in% MHC_seq$Allele){
@@ -168,8 +178,8 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
 
 
 MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, path_to_python_env = NULL, parallelize_parameter = 1){
-  utils::data(MHC_seq)
-  utils::data(special_MHC)
+  # utils::data("special_MHC", package = "MixTCRcross", envir = environment())
+  # utils::data("MHC_seq", package = "MixTCRcross", envir = environment())
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)

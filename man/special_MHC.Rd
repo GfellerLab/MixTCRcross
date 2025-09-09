@@ -8,7 +8,7 @@
 A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 }
 \usage{
-special_MHC
+data(special_MHC)
 }
 \description{
 The list of MHCs that have a different binding core.
