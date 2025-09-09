@@ -138,7 +138,7 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
 #' @param MHC a vector containing one or more MHC, the output will only consider the BEST binding (the allele that has the best %rank for a given peptide)
 #' @export
 
-get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
+get_affinity <- function(path_to_MixMHCpred, p, MHC){#, path_to_python_env
   # reticulate::use_virtualenv(path_to_python_env)
   # reticulate::py_config()
   tmp.dir <- tempdir()
