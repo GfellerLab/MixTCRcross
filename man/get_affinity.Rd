@@ -4,12 +4,10 @@
 \alias{get_affinity}
 \title{Calculate the binding affinity between peptide(s) and MHC(s)}
 \usage{
-get_affinity(path_to_MixMHCpred, path_to_python_env, p, MHC)
+get_affinity(path_to_MixMHCpred, p, MHC)
 }
 \arguments{
 \item{path_to_MixMHCpred}{path to the folder that contains the executable file for MixMHCpred}
-
-\item{path_to_python_env}{the path to the environment that all the dependencies are installed}
 
 \item{p}{a vector containing one or more peptides}
 

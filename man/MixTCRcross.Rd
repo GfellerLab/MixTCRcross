@@ -12,7 +12,6 @@ MixTCRcross(
   MHC2,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
-  path_to_python_env = NULL,
   parallelize_parameter = 1
 )
 }
@@ -22,7 +21,7 @@ MixTCRcross(
 \item{MHC1}{a vector for the MHC that binds to p1.
 \itemize{
 \item If the affinity1 is given, only 1 MHC allowed. In case user need to find the best HLA that bind to p1.
-\item If affinity1 is not provided and the paths to MixMHCpred and python_env are provide, the best allele will be used as the final input.
+\item If affinity1 is not provided and the path to MixMHCpred is provide, the best allele will be used as the final input.
 }}
 
 \item{affinity1}{the binding affinity (\%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors}
@@ -34,8 +33,6 @@ MixTCRcross(
 \item{affinity2}{the binding affinity (\%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors}
 
 \item{path_to_MixMHCpred}{path to MixMHCpred}
-
-\item{path_to_python_env}{the path to the environment that all the dependencies are installed}
 
 \item{parallelize_parameter}{To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.}
 }

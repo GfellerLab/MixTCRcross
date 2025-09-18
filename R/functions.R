@@ -79,8 +79,6 @@ utils::globalVariables(c("MHC_seq", "special_MHC"))
 
 
 check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
-  # utils::data("special_MHC", package = "MixTCRcross", envir = environment())
-  # utils::data("MHC_seq", package = "MixTCRcross", envir = environment())
 
   MHC2 <- standardize_MHC_classI(MHC2)
   
@@ -91,17 +89,17 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
   if(length(check_p2) > 1){
     stop(paste0("Invalid amino acid detected: ", check_p2[2:length(check_p2)]))
   }
-  if (!(check_p2[1] %in% c(8, 9, 10))){
-    stop(paste0("Length problem with p2, only 8, 9, and 10 mers are allowed now!"))
+  if (!(check_p2[1] == 9)){
+    stop(paste0("Only 9 mers are allowed now, we are still working on other lengths."))
   }else{
     if (sum(strsplit(MHC_seq[MHC1, "TCR_determ"], "")[[1]] != strsplit(MHC_seq[MHC2, "TCR_determ"], "")[[1]]) > 1){
-      return(c(0, "MHCs are distinct"))
-    }else if (affinity2 > 5){
-      return(c(0, "p2 has poor affinity to MHC2"))
+      return(c(0, "Low"))
+    }else if (affinity2 > 2){
+      return(c(0, "Low"))
     }else if (p1 == p2){
       return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "p2 is the same as p1!"))
     }else {
-      if (affinity1 > 5){
+      if (affinity1 > 2){
         warning(paste0(p1, " is a weak binder of ", MHC1))
       }
       str_p1 <- strsplit(p1, "")[[1]]
@@ -109,23 +107,62 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
       diff_pos <- which(suppressWarnings(str_p1 != str_p2))
       if (any(c(MHC1, MHC2) %in% names(special_MHC))){
         if (any(diff_pos %in% special_MHC[[MHC2]])){
-          return(c(0, "p1 and p2 are unlikely to cross-reactive"))
+          return(c(0, "Low"))
         }
       }else {
         if (any(diff_pos %in% c(3, 4, 5))){
-          return(c(0, "p1 and p2 are unlikely to cross-reactive"))
+          return(c(0, "Low"))
         }
       }
       if (any(diff_pos %in% c(6, 7))){
-        return(c(1-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "two peptides are quite likely to cross-reactive"))
+        return(c(1-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "Medium"))
       }else{
-        return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "two peptides are very likely to cross-reactive"))
+        return(c(2-(log10(affinity2)-log10(1e-6))/(log10(100)-log10(1e-6)) + 1, "High"))
       }
     }
   }
 }
 
+#' Check the dependencies for MixMHCpred
+#'
+#' This function is to get user prepared for running MixMHCpred. The function uses the default environment in R or the last environment the user activited, check the dependencies of running MixMHCpred, and install the missing ones.
+#' @export
 
+install_missing_default_python_deps <- function() {
+
+  check_list <- c("numpy", "pandas", "scipy", "logomaker", "matplotlib")
+  
+  # Initialize/lock to the default Python
+  cfg <- reticulate::py_config()  
+  cat("Using Python:\n  ", cfg$python, "\n\n", sep = "")
+  
+  # Which are missing?
+  missing <- check_list[!vapply(check_list, reticulate::py_module_available, logical(1))]
+  
+  if (length(missing) == 0) {
+    cat("All required modules are already available.\n")
+    return(invisible(list(python = cfg$python, installed = character(0))))
+  }
+  
+  cat("Missing modules detected:\n  - ", paste(missing, collapse = "\n  - "), "\n", sep = "")
+  cat("Installing into the environment shown above...\n")
+  
+  # Install with pip into the active Python env
+  reticulate::py_install(missing, pip = TRUE)
+  
+  # Re-check
+  still_missing <- missing[!vapply(missing, reticulate::py_module_available, logical(1))]
+  if (length(still_missing) == 0) {
+    cat("installation successful. All required modules are now available.\n")
+  } else {
+    cat("Still missing after install:\n  - ",
+        paste(still_missing, collapse = "\n  - "), "\n", sep = "")
+    cat("You may need network access, proper build tools, or a different env (e.g., conda) for these.\n")
+  }
+  
+  invisible(list(python = cfg$python, installed = setdiff(missing, still_missing),
+                 failed = still_missing))
+}
 
 #' Calculate the binding affinity between peptide(s) and MHC(s)
 #'
@@ -133,14 +170,12 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
 #'
 #'
 #' @param path_to_MixMHCpred path to the folder that contains the executable file for MixMHCpred
-#' @param path_to_python_env the path to the environment that all the dependencies are installed 
 #' @param p a vector containing one or more peptides
 #' @param MHC a vector containing one or more MHC, the output will only consider the BEST binding (the allele that has the best %rank for a given peptide)
 #' @export
 
-get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
-  reticulate::use_virtualenv(path_to_python_env)
-  reticulate::py_config()
+get_affinity <- function(path_to_MixMHCpred, p, MHC){
+  install_missing_default_python_deps()
   tmp.dir <- tempdir()
   utils::write.table(p, paste0(tmp.dir,"/input.txt"), append = FALSE, sep = " ", dec = ".",
               row.names = F, col.names = F,quote = F)
@@ -149,6 +184,7 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
     stop(out_mixmhcpred)
   }
   output <- utils::read.table(paste0(tmp.dir,"/out.txt"), header = T)
+  unlink(c(paste0(tmp.dir,"/input.txt"), paste0(tmp.dir,"/out.txt")))
   return(list(peptide = output$Peptide, MHC = output$BestAllele, affinity = output$X.Rank_bestAllele))
 }
 
@@ -165,21 +201,19 @@ get_affinity <- function(path_to_MixMHCpred, path_to_python_env, p, MHC){
 #' @param p2 a vector for peptide 2, or serval peptides to compare with p1
 #' @param MHC1 a vector for the MHC that binds to p1. 
 #'  * If the affinity1 is given, only 1 MHC allowed. In case user need to find the best HLA that bind to p1.
-#'  * If affinity1 is not provided and the paths to MixMHCpred and python_env are provide, the best allele will be used as the final input.
+#'  * If affinity1 is not provided and the path to MixMHCpred is provide, the best allele will be used as the final input.
 #' @param MHC2 a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters
 #' @param affinity1 the binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors
 #' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors
 #' @param path_to_MixMHCpred path to MixMHCpred
-#' @param path_to_python_env the path to the environment that all the dependencies are installed 
 #' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.
 #' @export
 
 
 
 
-MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, path_to_python_env = NULL, parallelize_parameter = 1){
-  # utils::data("special_MHC", package = "MixTCRcross", envir = environment())
-  # utils::data("MHC_seq", package = "MixTCRcross", envir = environment())
+MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1){
+
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)
@@ -194,11 +228,11 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     stop(paste0("Please make sure you have the correct name for this allele: ", MHC1[!MHC1 %in% MHC_seq$Allele]))
   }
   if(missing(affinity1)){
-    if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
-      stop("You have to provide the affinity for p1 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
+    if (missing(path_to_MixMHCpred)){
+      stop("You have to provide the affinity for p1 or the paths to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p1 with the provided MHC1...")
-      p1_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p1, MHC1) 
+      p1_affinity <- get_affinity(path_to_MixMHCpred, p1, MHC1) 
       p1 <- p1_affinity$peptide
       MHC1 <- p1_affinity$MHC
       affinity1 <- p1_affinity$affinity
@@ -210,12 +244,12 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     }
   }
   if(missing(affinity2)){
-    if (missing(path_to_MixMHCpred)|missing(path_to_python_env)){
-      stop("You have to provide the affinity for p2 or the pathes to python_env and MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
+    if (missing(path_to_MixMHCpred)){
+      stop("You have to provide the affinity for p2 or the path to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p2 with the provided MHC2...")
       
-      p2_affinity <- get_affinity(path_to_MixMHCpred, path_to_python_env, p2, MHC2) 
+      p2_affinity <- get_affinity(path_to_MixMHCpred, p2, MHC2) 
       p2 <- p2_affinity$peptide
       MHC2 <- p2_affinity$MHC
       affinity2 <- p2_affinity$affinity
@@ -242,7 +276,7 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
     }, mc.cores = parallelize_parameter)
     results <- sapply(results_notes, `[[`, 1)
     notes <- sapply(results_notes, `[[`, 2)
-    bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = results, note = notes)
+    bindings_output <- data.frame(p1 = rep(p1, len_p2), MHC1 = rep(MHC1, len_p2), affinity1 = rep(affinity1, len_p2), p2 = p2, MHC2 = MHC2, affinity2 = affinity2, score = as.numeric(results), Cross_reactivity_propensity = notes)
     return(bindings_output)
 
   
