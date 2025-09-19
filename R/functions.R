@@ -190,7 +190,7 @@ get_affinity <- function(path_to_MixMHCpred, p, MHC){
   utils::write.table(p, paste0(tmp.dir,"/input.txt"), append = FALSE, sep = " ", dec = ".",
               row.names = F, col.names = F,quote = F)
   out_mixmhcpred <- system(paste0(path_to_MixMHCpred,"/MixMHCpred -i ", tmp.dir,"/input.txt ", "-o ",tmp.dir,"/out.txt -a ", paste0(MHC, collapse = ",")),intern = TRUE)
-  if (any(grepl("Error|Please", out_mixmhcpred))){
+  if (any(grepl("Error|Please|Incompatible", out_mixmhcpred))){
     stop(out_mixmhcpred)
   }
   output <- utils::read.table(paste0(tmp.dir,"/out.txt"), header = T)
