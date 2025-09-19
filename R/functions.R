@@ -126,10 +126,10 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
 #' Check the dependencies for MixMHCpred
 #'
 #' This function is to get user prepared for running MixMHCpred. The function uses the default environment in R or the last environment the user activited, check the dependencies of running MixMHCpred, and install the missing ones.
+#' @param deps parameter to check the dependencies of MixMHCpred.
 #' @export
 
-install_missing_default_python_deps <- function() {
-
+install_missing_default_python_deps <- function(deps = FALSE) {
   check_list <- c("numpy", "pandas", "scipy", "logomaker", "matplotlib")
   
   # Initialize/lock to the default Python
@@ -141,7 +141,13 @@ install_missing_default_python_deps <- function() {
   
   if (length(missing) == 0) {
     cat("All required modules are already available.\n")
-    return(invisible(list(python = cfg$python, installed = character(0))))
+    deps <- TRUE
+    return(invisible(list(
+      python = cfg$python,
+      installed = character(0),
+      failed = character(0),
+      deps = deps
+    )))
   }
   
   cat("Missing modules detected:\n  - ", paste(missing, collapse = "\n  - "), "\n", sep = "")
@@ -153,17 +159,21 @@ install_missing_default_python_deps <- function() {
   # Re-check
   still_missing <- missing[!vapply(missing, reticulate::py_module_available, logical(1))]
   if (length(still_missing) == 0) {
-    cat("installation successful. All required modules are now available.\n")
+    cat("Installation successful. All required modules are now available.\n")
+    deps <- TRUE
   } else {
     cat("Still missing after install:\n  - ",
         paste(still_missing, collapse = "\n  - "), "\n", sep = "")
     cat("You may need network access, proper build tools, or a different env (e.g., conda) for these.\n")
   }
   
-  invisible(list(python = cfg$python, installed = setdiff(missing, still_missing),
-                 failed = still_missing))
+  invisible(list(
+    python = cfg$python,
+    installed = setdiff(missing, still_missing),
+    failed = still_missing,
+    deps = deps
+  ))
 }
-
 #' Calculate the binding affinity between peptide(s) and MHC(s)
 #'
 #' This function calls MixMHCpred (https://github.com/GfellerLab/MixMHCpred) to calculate the binding affinity(ies) between peptide(s) and one MHC allele(s)
@@ -175,7 +185,7 @@ install_missing_default_python_deps <- function() {
 #' @export
 
 get_affinity <- function(path_to_MixMHCpred, p, MHC){
-  install_missing_default_python_deps()
+
   tmp.dir <- tempdir()
   utils::write.table(p, paste0(tmp.dir,"/input.txt"), append = FALSE, sep = " ", dec = ".",
               row.names = F, col.names = F,quote = F)
@@ -207,12 +217,13 @@ get_affinity <- function(path_to_MixMHCpred, p, MHC){
 #' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors
 #' @param path_to_MixMHCpred path to MixMHCpred
 #' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.
+#' @param deps parameter to check the dependencies of MixMHCpred.
 #' @export
 
 
 
 
-MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1){
+MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1, deps = FALSE){
 
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
@@ -232,6 +243,7 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
       stop("You have to provide the affinity for p1 or the paths to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p1 with the provided MHC1...")
+      deps <- install_missing_default_python_deps()$deps
       p1_affinity <- get_affinity(path_to_MixMHCpred, p1, MHC1) 
       p1 <- p1_affinity$peptide
       MHC1 <- p1_affinity$MHC
@@ -248,7 +260,9 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
       stop("You have to provide the affinity for p2 or the path to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p2 with the provided MHC2...")
-      
+      if (!deps){
+        install_missing_default_python_deps()
+      }
       p2_affinity <- get_affinity(path_to_MixMHCpred, p2, MHC2) 
       p2 <- p2_affinity$peptide
       MHC2 <- p2_affinity$MHC

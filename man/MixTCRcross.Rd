@@ -12,7 +12,8 @@ MixTCRcross(
   MHC2,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
-  parallelize_parameter = 1
+  parallelize_parameter = 1,
+  deps = FALSE
 )
 }
 \arguments{
@@ -35,6 +36,8 @@ MixTCRcross(
 \item{path_to_MixMHCpred}{path to MixMHCpred}
 
 \item{parallelize_parameter}{To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.}
+
+\item{deps}{parameter to check the dependencies of MixMHCpred.}
 }
 \description{
 This function predict the possibility of two peptides cross-reactive with each other.
