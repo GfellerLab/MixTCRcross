@@ -202,22 +202,22 @@ get_affinity <- function(path_to_MixMHCpred, p, MHC){
 #' Predict the cross-reactivity between two peptides, or one p-MHC with a list of p-MHC
 #'
 #' This function predict the possibility of two peptides cross-reactive with each other.
-#'  * 2 two peptides are very likely to cross-reactive
-#'  * 1 two peptides are quite likely to cross-reactive
-#'  * 0 two peptides are unlikely to cross-reactive
+#'  * High two peptides are very likely to cross-reactive
+#'  * Medium two peptides are quite likely to cross-reactive
+#'  * Low two peptides are unlikely to cross-reactive
 #'
 #'
 #' @param p1 a vector for peptide 1, only 1 peptide allowed
 #' @param p2 a vector for peptide 2, or serval peptides to compare with p1
 #' @param MHC1 a vector for the MHC that binds to p1. 
-#'  * If the affinity1 is given, only 1 MHC allowed. In case user need to find the best HLA that bind to p1.
+#'  * If the affinity1 is given, only 1 MHC allowed. In this case user need to find the best HLA that bind to p1.
 #'  * If affinity1 is not provided and the path to MixMHCpred is provide, the best allele will be used as the final input.
-#' @param MHC2 a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters
-#' @param affinity1 the binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors
-#' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors
+#' @param MHC2 a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters when the list of affinity2 is given.
+#' @param affinity1 the binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or any other predictors.
+#' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or any other predictors.
 #' @param path_to_MixMHCpred path to MixMHCpred
-#' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.
-#' @param deps parameter to check the dependencies of MixMHCpred.
+#' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on the computer.
+#' @param deps parameter to check the dependencies of MixMHCpred, default = False, users should not change it.
 #' @export
 
 
