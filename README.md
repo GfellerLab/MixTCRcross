@@ -75,7 +75,9 @@ MixTCRcross(
 
 ### Important Notes
 
-Users can check https://github.com/GfellerLab/MixMHCpred for more information about MixMHCpred incase they want to know more about this tool.
+Users can check https://github.com/GfellerLab/MixMHCpred for more information about MixMHCpred incase they want to know more about this tool.  
+
+MixTCRcross support only 9 mer peptides, any longer or shorter peptides used as p1 or p2 would cause an error.
 
 ## Examples
 
