@@ -51,8 +51,7 @@ MixTCRcross(
   affinity1 = NULL,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
-  parallelize_parameter = 1,
-  deps = FALSE
+  parallelize_parameter = 1
 )
 ```
 ### Arguments
