@@ -12,8 +12,7 @@ MixTCRcross(
   MHC2,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
-  parallelize_parameter = 1,
-  deps = FALSE
+  parallelize_parameter = 1
 )
 }
 \arguments{
@@ -21,29 +20,27 @@ MixTCRcross(
 
 \item{MHC1}{a vector for the MHC that binds to p1.
 \itemize{
-\item If the affinity1 is given, only 1 MHC allowed. In case user need to find the best HLA that bind to p1.
+\item If the affinity1 is given, only 1 MHC allowed. In this case user need to find the best HLA that bind to p1.
 \item If affinity1 is not provided and the path to MixMHCpred is provide, the best allele will be used as the final input.
 }}
 
-\item{affinity1}{the binding affinity (\%rank) of p1 and MHC1 predicted by MixMHCpred or Prime or any other predictors}
+\item{affinity1}{the binding affinity (\%rank) of p1 and MHC1 predicted by MixMHCpred or any other predictors.}
 
 \item{p2}{a vector for peptide 2, or serval peptides to compare with p1}
 
-\item{MHC2}{a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters}
+\item{MHC2}{a vector for a MHC that binds to p2, or serval peptides MHCs that bind to the cooresponding p2. Be careful that the order of MHC2 matters when the list of affinity2 is given.}
 
-\item{affinity2}{the binding affinity (\%rank) of p2 and MHC2 predicted by MixMHCpred or Prime or any other predictors}
+\item{affinity2}{the binding affinity (\%rank) of p2 and MHC2 predicted by MixMHCpred or any other predictors.}
 
 \item{path_to_MixMHCpred}{path to MixMHCpred}
 
-\item{parallelize_parameter}{To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on their computer.}
-
-\item{deps}{parameter to check the dependencies of MixMHCpred.}
+\item{parallelize_parameter}{To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on the computer.}
 }
 \description{
 This function predict the possibility of two peptides cross-reactive with each other.
 \itemize{
-\item 2 two peptides are very likely to cross-reactive
-\item 1 two peptides are quite likely to cross-reactive
-\item 0 two peptides are unlikely to cross-reactive
+\item High two peptides are very likely to cross-reactive
+\item Medium two peptides are quite likely to cross-reactive
+\item Low two peptides are unlikely to cross-reactive
 }
 }

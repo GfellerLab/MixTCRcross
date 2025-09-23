@@ -217,14 +217,14 @@ get_affinity <- function(path_to_MixMHCpred, p, MHC){
 #' @param affinity2 the binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or any other predictors.
 #' @param path_to_MixMHCpred path to MixMHCpred
 #' @param parallelize_parameter To parallelize the calculation of cross-reactivity scores, default = 1, user should choose based on the computer.
-#' @param deps parameter to check the dependencies of MixMHCpred, default = False, users should not change it.
 #' @export
 
 
 
 
-MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1, deps = FALSE){
+MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1){
 
+  deps = FALSE
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)
