@@ -96,9 +96,13 @@ MixTCRcross("LLWNGPMAV", "HLA-A0201", affinity1 = 0.071385, p2 = "ALWNGPMAV", MH
 Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" to a list of p2 binding to MHC2 "HLA-A0201" without knowing the binding affinity:
 ```
 human_9mer <- read.table("/path/to/MixTCRcross/test/subset_9mers.txt", sep = "\t")
-results_test <- MixTCRcross("LLWNGPMAV", "HLA-A0201", p2 = human_9mer, MHC2 = "HLA-A0201", path_to_MixMHCpred = "/path/to/MixMHCpred-master", parallelize_parameter = 2)
+results_test <- MixTCRcross("LLWNGPMAV", "HLA-A0201", p2 = human_9mer, MHC2 = "HLA-A0201", path_to_MixMHCpred = "/path/to/MixMHCpred-master", parallelize_parameter = 2) # user should set parallelize_parameter according to the computer
 ```
-
+Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to a list of p2 binding to MHC2 "HLA-A0201" knowing the binding affinity:
+```
+human_9mer_affinity <- read.table("/path/to/MixTCRcross/test/subset_9mers_withAffinity.txt", sep = "\t", header = TRUE)
+results_test <- MixTCRcross("LLWNGPMAV", "HLA-A0201", affinity1 = 0.071385, p2 = human_9mer_affinity$Peptide, MHC2 = human_9mer_affinity$BestAllele, affinity2 = human_9mer_affinity$X.Rank_bestAllele, parallelize_parameter = 2) 
+```
 ## Support
 
 For issues, questions, or contributions, please refer to the project's GitHub repository or contact the maintainer at [david.gfeller@unil.ch].
