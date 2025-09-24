@@ -6,7 +6,6 @@
 #' @format A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
 #' @usage data(MHC_seq)
 
-
 "MHC_seq"
 
 
@@ -14,6 +13,14 @@
 #'
 #' The list of MHCs that have a different binding core.
 #'
-#' @format A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
+#' @format A matrix with special MHC names and their binding cores.
 #' @usage data(special_MHC)
 "special_MHC"
+
+#' Test dataset
+#'
+#' A test dataset p2-MHC2-affinity2
+#'
+#' @format A matrix with a list of peptides, the MHCs and binding affinities.
+#' @usage data(test_data)
+"test_data"

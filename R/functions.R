@@ -123,57 +123,7 @@ check_one <- function(p1, MHC1, affinity1, p2, MHC2, affinity2){
   }
 }
 
-#' Check the dependencies for MixMHCpred
-#'
-#' This function is to get user prepared for running MixMHCpred. The function uses the default environment in R or the last environment the user activited, check the dependencies of running MixMHCpred, and install the missing ones.
-#' @param deps parameter to check the dependencies of MixMHCpred.
-#' @export
 
-install_missing_default_python_deps <- function(deps = FALSE) {
-  check_list <- c("numpy", "pandas", "scipy", "logomaker", "matplotlib")
-  
-  # Initialize/lock to the default Python
-  cfg <- reticulate::py_config()  
-  cat("Using Python:\n  ", cfg$python, "\n\n", sep = "")
-  
-  # Which are missing?
-  missing <- check_list[!vapply(check_list, reticulate::py_module_available, logical(1))]
-  
-  if (length(missing) == 0) {
-    cat("All required modules are already available.\n")
-    deps <- TRUE
-    return(invisible(list(
-      python = cfg$python,
-      installed = character(0),
-      failed = character(0),
-      deps = deps
-    )))
-  }
-  
-  cat("Missing modules detected:\n  - ", paste(missing, collapse = "\n  - "), "\n", sep = "")
-  cat("Installing into the environment shown above...\n")
-  
-  # Install with pip into the active Python env
-  reticulate::py_install(missing, pip = TRUE)
-  
-  # Re-check
-  still_missing <- missing[!vapply(missing, reticulate::py_module_available, logical(1))]
-  if (length(still_missing) == 0) {
-    cat("Installation successful. All required modules are now available.\n")
-    deps <- TRUE
-  } else {
-    cat("Still missing after install:\n  - ",
-        paste(still_missing, collapse = "\n  - "), "\n", sep = "")
-    cat("You may need network access, proper build tools, or a different env (e.g., conda) for these.\n")
-  }
-  
-  invisible(list(
-    python = cfg$python,
-    installed = setdiff(missing, still_missing),
-    failed = still_missing,
-    deps = deps
-  ))
-}
 #' Calculate the binding affinity between peptide(s) and MHC(s)
 #'
 #' This function calls MixMHCpred (https://github.com/GfellerLab/MixMHCpred) to calculate the binding affinity(ies) between peptide(s) and one MHC allele(s)
@@ -222,9 +172,9 @@ get_affinity <- function(path_to_MixMHCpred, p, MHC){
 
 
 
-MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1){
+MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2 = NULL, affinity2 = NULL, path_to_MixMHCpred = NULL, parallelize_parameter = 1){
 
-  deps = FALSE
+  if (is.null(MHC2)){MHC2 <- MHC1}
   p1 <- trimws(as.character(p1))
   MHC1 <- standardize_MHC_classI(MHC1)
   check_p1 <- check_ppt(p1)
@@ -238,12 +188,11 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
   if (any(!MHC1 %in% MHC_seq$Allele)){
     stop(paste0("Please make sure you have the correct name for this allele: ", MHC1[!MHC1 %in% MHC_seq$Allele]))
   }
-  if(missing(affinity1)){
+  if(is.null(affinity1)){
     if (missing(path_to_MixMHCpred)){
       stop("You have to provide the affinity for p1 or the paths to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p1 with the provided MHC1...")
-      deps <- install_missing_default_python_deps()$deps
       p1_affinity <- get_affinity(path_to_MixMHCpred, p1, MHC1) 
       p1 <- p1_affinity$peptide
       MHC1 <- p1_affinity$MHC
@@ -255,14 +204,12 @@ MixTCRcross <- function(p1, MHC1, affinity1 = NULL, p2, MHC2, affinity2 = NULL, 
       stop("The number of p1, MHC1, and affinity1 should all be 1!")
     }
   }
-  if(missing(affinity2)){
+  if(is.null(affinity2)){
     if (missing(path_to_MixMHCpred)){
       stop("You have to provide the affinity for p2 or the path to MixMHCpred", "\n", "Check https://github.com/GfellerLab/MixMHCpred for futher information on installing MixMHCpred.")
     }else{
       message("Calculating the binding affinity of p2 with the provided MHC2...")
-      if (!deps){
-        install_missing_default_python_deps()
-      }
+      
       p2_affinity <- get_affinity(path_to_MixMHCpred, p2, MHC2) 
       p2 <- p2_affinity$peptide
       MHC2 <- p2_affinity$MHC

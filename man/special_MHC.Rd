@@ -5,7 +5,7 @@
 \alias{special_MHC}
 \title{Special MHC list}
 \format{
-A matrix with standard MHC names and the conserved positions for keeping the cross-reactivity.
+A matrix with special MHC names and their binding cores.
 }
 \usage{
 data(special_MHC)

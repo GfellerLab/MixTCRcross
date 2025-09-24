@@ -40,6 +40,12 @@ To run MixMHCpred, these Python modules are required (installed automatically if
 - `logomaker`  
 - `matplotlib`
 
+### Installation
+```
+if (!requireNamespace("remotes")) install.packages("remotes")
+remotes::install_github("GfellerLab/MixTCRcross")
+```
+
 ### Function Usage
 ```
 library(MixTCRcross)
@@ -58,17 +64,15 @@ MixTCRcross(
 
 - `p1`: The reference peptide.
 
-- `MHC1`: The MHC class I molecule that p1 binds to.  
-        • If affinity1 is given, only one MHC is allowed.  
-        • If affinity1 is not provided and path_to_MixMHCpred is provided, user is allowed to input several MHC alleles,and the best allele predicted by MixMHCpred will be used. 
+- `MHC1`: The MHC class I molecule that p1 binds to. only one MHC is allowed. 
         
 - `affinity1`: Binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or other predictors.
 
-- `p2`: one peptide or a list of peptides that user would like to check the cross-reactivity with p1.
+- `p2`: one peptide or a list of peptides that user would like to check for cross-reactivity with p1.
 
 - `MHC2`: The MHC class I molecule that p2 binds to.   
         • If affinity2 is given, and all p2 peptides bind to the same MHC class I molecule, user can give one MHC, otherwise the length of MHC2 should be the same as p2.   
-        • If affinity2 is not provided and path_to_MixMHCpred is provided, user is allowed to input several MHC alleles,and the best allele predicted by MixMHCpred will be used.
+        • If affinity2 is not provided and path_to_MixMHCpred is provided, user is allowed to input several MHC alleles, and the best allele predicted by MixMHCpred will be used.
         
 - `affinity2`: Binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or other predictors.
 
@@ -81,14 +85,28 @@ MixTCRcross(
 
 ### Important Notes
 
-Users can check https://github.com/GfellerLab/MixMHCpred for more information about MixMHCpred incase they want to know more about this tool.  
+Users can check https://github.com/GfellerLab/MixMHCpred for more information about MixMHCpred in case they want to know more about this tool.  
 
 MixTCRcross support only 9 mer peptides, any longer or shorter peptides used as p1 or p2 would cause an error.
 
 ## Examples
+An example with provided data:
+
+```
+library(MixTCRcross)
+data(test_data)
+MixTCRcross(p1 = "EVDPIGHLY", 
+            MHC1 = "A0101"
+            affinity1 = 0.002823, 
+            p2 = test_data$p2, 
+            MHC2 = test_data$MHC2, 
+            affinity2 = test_data$affinity2)
+
+```
 
 Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to p2 "ALWNGPMAV" binding to MHC2 "HLA-A0201" (binding affinity2 = 0.026310) :
 ```
+library(MixTCRcross)
 MixTCRcross(p1 = "LLWNGPMAV",
             MHC1 = "HLA-A0201", 
             affinity1 = 0.071385, 
@@ -98,6 +116,9 @@ MixTCRcross(p1 = "LLWNGPMAV",
 ```
 Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" to a list of p2 binding to MHC2 "HLA-A0201" without knowing the binding affinity:
 ```
+# user set the python environment to allow MixMHCpred to run
+reticulate::use_condaenv("path/to/mixmhcpred_env") # If you have the MixMHCpred python environment
+reticulate::use_python("path/to/bin/python") # If you have the python with all MixMHCpred dependencies
 human_9mer <- read.table("/path/to/MixTCRcross/test/subset_9mers.txt", sep = "\t")
 results_test <- MixTCRcross(p1 = "LLWNGPMAV", 
                             MHC1 = "HLA-A0201", 

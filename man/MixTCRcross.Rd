@@ -9,7 +9,7 @@ MixTCRcross(
   MHC1,
   affinity1 = NULL,
   p2,
-  MHC2,
+  MHC2 = NULL,
   affinity2 = NULL,
   path_to_MixMHCpred = NULL,
   parallelize_parameter = 1
