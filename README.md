@@ -64,13 +64,14 @@ MixTCRcross(
 
 - `p1`: The reference peptide.
 
-- `MHC1`: The MHC class I molecule that p1 binds to. only one MHC is allowed. 
+- `MHC1`: The MHC class I molecule that p1 binds to. Only one MHC is allowed. 
         
 - `affinity1`: Binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or other predictors.
 
 - `p2`: one peptide or a list of peptides that user would like to check for cross-reactivity with p1.
 
-- `MHC2`: The MHC class I molecule that p2 binds to.   
+- `MHC2`: The MHC class I molecule that p2 binds to.  
+        • If MHC2 is not given, MHC1 will be used as MHC2.  
         • If affinity2 is given, and all p2 peptides bind to the same MHC class I molecule, user can give one MHC, otherwise the length of MHC2 should be the same as p2.   
         • If affinity2 is not provided and path_to_MixMHCpred is provided, user is allowed to input several MHC alleles, and the best allele predicted by MixMHCpred will be used.
         
