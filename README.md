@@ -5,34 +5,34 @@
 
 # Cross-Reactivity Prediction Tool
 
-This R function predicts the cross-reactivity between:
+MixTCRcross predicts a cross-reactivity propensity between epitopes (i.e., peptide + MHC). 
+The main output is a score between 0 (lowest risk of cross-reactivity) and 3 (highest risk of cross-reactivity).
 
-One reference peptide–MHC (p-MHC) complex and another one or a list of p-MHC complexes  
-
-It outputs gives a cross-reactivity score a qualitative prediction:
+For interpretability, we also provide a categorical output: 
 
 - **High** → very likely cross-reactivity  
 - **Medium** → quite likely cross-reactivity  
 - **Low** → unlikely to cross-react  
+
+The product is provided free of charge, and, therefore, on an "as is" basis, without warranty of any kind.
 
 FOR-PROFIT USERS:
 If you plan to use MixTCRcross or any data provided with the script in any for-profit
 application, you are required to obtain a separate license.
 To do so, please contact Nadette Bulgin (nbulgin@lcr.org) at the Ludwig Institute for Cancer Research Ltd.
 
-If you use MixTCRcross in a publication, please cite:
-xxxx
+If you use MixTCRcross in a publication, please cite: Liu et al. BioRxiv (2025)
 
 For scientific questions, please contact David Gfeller (David.Gfeller@unil.ch)
 
-Copyright (2025) David Gfeller
+Copyright (2025)
 
 ## Prerequisites
 Make sure you have **R ≥ 4.0** installed.  
 
 You also need a working installation of **MixMHCpred** (https://github.com/GfellerLab/MixMHCpred) if you want to automatically predict binding affinities between peptides and MHCs.  
 
-To run MixMHCpred, these Python modules are required(installed automatically if missing):
+To run MixMHCpred, these Python modules are required (installed automatically if missing):
 
 - `numpy`  
 - `pandas`  
@@ -59,7 +59,7 @@ MixTCRcross(
 - `p1`: The reference peptide.
 
 - `MHC1`: The MHC class I molecule that p1 binds to.  
-        • If affinity1 is given, only one MHC is allowed.   
+        • If affinity1 is given, only one MHC is allowed.  
         • If affinity1 is not provided and path_to_MixMHCpred is provided, user is allowed to input several MHC alleles,and the best allele predicted by MixMHCpred will be used. 
         
 - `affinity1`: Binding affinity (%rank) of p1 and MHC1 predicted by MixMHCpred or other predictors.
