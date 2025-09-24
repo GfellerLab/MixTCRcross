@@ -77,7 +77,7 @@ MixTCRcross(
         
 - `affinity2`: Binding affinity (%rank) of p2 and MHC2 predicted by MixMHCpred or other predictors.
 
-- `path_to_MixMHCpred`: Path to MixMHCpred executable. Default = NULL. Required if you want the tool to find the best HLA allele automatically. Usually ends like /your/path/MixMHCpred-master.
+- `path_to_MixMHCpred`: Path to MixMHCpred executable. Default = NULL. Required if you want the tool to calculate the affinity automatically. Usually ends like /your/path/MixMHCpred-master.
 
 - `parallelize_parameter`: Number of CPU cores to use for parallelization. Default = 1. Users are encouraged to change this number when they run a large scale of peptides (more than 1 million). 
 
