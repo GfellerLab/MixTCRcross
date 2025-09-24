@@ -97,7 +97,7 @@ An example with provided data:
 library(MixTCRcross)
 data(test_data)
 MixTCRcross(p1 = "EVDPIGHLY", 
-            MHC1 = "A0101"
+            MHC1 = "A0101",
             affinity1 = 0.002823, 
             p2 = test_data$p2, 
             MHC2 = test_data$MHC2, 
