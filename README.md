@@ -118,8 +118,11 @@ MixTCRcross(p1 = "LLWNGPMAV",
 Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" to a list of p2 binding to MHC2 "HLA-A0201" without knowing the binding affinity:
 ```
 # user set the python environment to allow MixMHCpred to run
-reticulate::use_condaenv("path/to/mixmhcpred_env") # If you have the MixMHCpred python environment
-reticulate::use_python("path/to/bin/python") # If you have the python with all MixMHCpred dependencies
+reticulate::use_virtualenv("path/to/mixmhcpred_env") # If you have the MixMHCpred python environment
+Sys.setenv(PATH = paste(
+      "your/path/to/env/bin",
+      Sys.getenv("PATH"),
+      sep = .Platform$path.sep)) # If you have the python with all MixMHCpred dependencies
 human_9mer <- read.table("/path/to/MixTCRcross/test/subset_9mers.txt", sep = "\t")
 results_test <- MixTCRcross(p1 = "LLWNGPMAV", 
                             MHC1 = "HLA-A0201", 
