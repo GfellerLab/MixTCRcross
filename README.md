@@ -118,28 +118,33 @@ MixTCRcross(p1 = "LLWNGPMAV",
 Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" to a list of p2 binding to MHC2 "HLA-A0201" without knowing the binding affinity:
 ```
 # user set the python environment to allow MixMHCpred to run
-reticulate::use_virtualenv("path/to/mixmhcpred_env") # If you have the MixMHCpred python environment
+
+# If you have the MixMHCpred python environment
+reticulate::use_virtualenv("path/to/mixmhcpred_env") 
+
+# If you have the python with all MixMHCpred dependencies
 Sys.setenv(PATH = paste(
       "your/path/to/env/bin",
       Sys.getenv("PATH"),
-      sep = .Platform$path.sep)) # If you have the python with all MixMHCpred dependencies
-human_9mer <- read.table("/path/to/MixTCRcross/test/subset_9mers.txt", sep = "\t")
+      sep = .Platform$path.sep)) 
+      
+data(test_9mer_seq)
 results_test <- MixTCRcross(p1 = "LLWNGPMAV", 
                             MHC1 = "HLA-A0201", 
-                            p2 = human_9mer, 
+                            p2 = test_9mer_seq, 
                             MHC2 = "HLA-A0201", 
                             path_to_MixMHCpred = "/path/to/MixMHCpred-master", 
                             parallelize_parameter = 2) 
 ```
-Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to a list of p2 binding to MHC2 "HLA-A0201" knowing the binding affinity:
+Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to a list of p2 binding to MHC2 "HLA-A0201" knowing the binding affinity from the output of MixMHCpred:
 ```
-human_9mer_affinity <- read.table("/path/to/MixTCRcross/test/subset_9mers_withAffinity.txt", sep = "\t", header = TRUE)
+data(output_MixMHCpred)
 results_test <- MixTCRcross(p1 = "LLWNGPMAV", 
                             MHC1 = "HLA-A0201", 
                             affinity1 = 0.071385, 
-                            p2 = human_9mer_affinity$Peptide, 
-                            MHC2 = human_9mer_affinity$BestAllele, 
-                            affinity2 = human_9mer_affinity$X.Rank_bestAllele, 
+                            p2 = output_MixMHCpred$Peptide, 
+                            MHC2 = output_MixMHCpred$BestAllele, 
+                            affinity2 = output_MixMHCpred$X.Rank_bestAllele, 
                             parallelize_parameter = 2) 
 ```
 ## Support

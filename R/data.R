@@ -17,10 +17,26 @@
 #' @usage data(special_MHC)
 "special_MHC"
 
-#' Test dataset
+#' Test dataset1
 #'
 #' A test dataset p2-MHC2-affinity2
 #'
 #' @format A matrix with a list of peptides, the MHCs and binding affinities.
 #' @usage data(test_data)
 "test_data"
+
+#' Test dataset2
+#'
+#' A test dataset with a list of p2
+#'
+#' @format A matrix with a list of peptides.
+#' @usage data(test_9mer_seq)
+"test_9mer_seq"
+
+#' Test dataset3
+#'
+#' A test dataset comes from the output of MixMHCpred
+#'
+#' @format A matrix with a list of peptides "Peptide", "Score_bestAllele", "BestAllele", "X.Rank_bestAllele", "Score_A0201", "X.Rank_A0201".
+#' @usage data(output_MixMHCpred)
+"output_MixMHCpred"

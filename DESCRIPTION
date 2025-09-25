@@ -17,3 +17,4 @@ Imports:
 Depends: 
     R (>= 4.0.2)
 LazyData: true
+LazyDataCompression: xz

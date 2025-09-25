@@ -3,7 +3,7 @@
 \docType{data}
 \name{test_data}
 \alias{test_data}
-\title{Test dataset}
+\title{Test dataset1}
 \format{
 A matrix with a list of peptides, the MHCs and binding affinities.
 }
