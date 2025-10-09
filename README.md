@@ -136,7 +136,7 @@ results_test <- MixTCRcross(p1 = "LLWNGPMAV",
                             path_to_MixMHCpred = "/path/to/MixMHCpred-master", 
                             parallelize_parameter = 2) 
 ```
-Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to a list of p2 binding to MHC2 "HLA-A0201" knowing the binding affinity from the output of MixMHCpred:
+Predicting the cross-reactivity between p1 "LLWNGPMAV" binding to MHC1 "HLA-A0201" (binding affinity1 = 0.071385) to a list of p2 binding to MHC2 "HLA-A0201" knowing the binding affinity from the output of MixMHCpred (1,000,000 p2 included):
 ```
 data(output_MixMHCpred)
 results_test <- MixTCRcross(p1 = "LLWNGPMAV", 
